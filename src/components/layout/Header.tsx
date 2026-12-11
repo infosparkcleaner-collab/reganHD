@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, Phone, Mail, X } from "lucide-react";
-import { nav, site } from "@/content/site";
+import { locations, nav, site } from "@/content/site";
 import { SpeedRule } from "@/components/brand/SpeedRule";
 
 // Routes that open on a dark photographic hero: the header starts transparent over them.
@@ -45,11 +45,13 @@ export function Header() {
       {/* Utility bar */}
       <div className={`overflow-hidden bg-ink-950 text-[13px] text-steel-300 transition-[height] duration-[240ms] ${scrolled ? "h-0" : "h-9"}`}>
         <div className="mx-auto flex h-9 max-w-[1280px] items-center justify-between px-5 md:px-8">
-          <p className="truncate">Brake shoe rebuilding · Marathon Stop Box Kits · Trucking</p>
+          <p className="truncate"><span className="sm:hidden">Assembled in Canada</span><span className="hidden sm:inline">{site.slogan.replace(/\.$/, "")}</span><span className="hidden xl:inline"> · {locations.map((l) => `${l.city}, ${l.region}`).join(" · ")}</span></p>
           <div className="hidden items-center gap-6 md:flex">
-            <a href={site.contact.phoneHref} className="flex items-center gap-1.5 hover:text-white">
-              <Phone size={13} aria-hidden /> {site.contact.phone}
-            </a>
+            {site.contact.phone && site.contact.phoneHref && (
+              <a href={site.contact.phoneHref} className="flex items-center gap-1.5 hover:text-white">
+                <Phone size={13} aria-hidden /> {site.contact.phone}
+              </a>
+            )}
             <a href={`mailto:${site.contact.email}`} className="flex items-center gap-1.5 hover:text-white">
               <Mail size={13} aria-hidden /> {site.contact.email}
             </a>
@@ -71,7 +73,7 @@ export function Header() {
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-9">
               {nav.map((n) => {
-                const active = path === n.href;
+                const active = path === n.href || path.startsWith(`${n.href}/`);
                 return (
                   <li key={n.href} className="relative">
                     <Link
@@ -129,8 +131,8 @@ export function Header() {
           </ul>
           <SpeedRule className="mt-10 text-blue-400" />
           <div className="mt-auto space-y-2 text-steel-300">
-            <a href={site.contact.phoneHref} className="block text-lg text-white">{site.contact.phone}</a>
-            <a href={`mailto:${site.contact.email}`} className="block">{site.contact.email}</a>
+            {site.contact.phone && site.contact.phoneHref && <a href={site.contact.phoneHref} className="block text-lg text-white">{site.contact.phone}</a>}
+            <a href={`mailto:${site.contact.email}`} className="block text-lg text-white">{site.contact.email}</a>
             <Link href="/contact" onClick={() => setOpen(false)} className="mt-6 flex h-12 items-center justify-center rounded-[2px] bg-red-600 font-semibold text-white">
               Request a quote
             </Link>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumb, pageMetadata } from "@/lib/seo";
+import { breadcrumb, pageMetadata, webPage } from "@/lib/seo";
 import Image from "next/image";
 import { img } from "@/content/site";
 import { PageHero } from "@/components/sections/PageHero";
@@ -10,7 +10,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 export const metadata: Metadata = pageMetadata({
   title: "Trucking and Fleet Brake Parts",
   description:
-    "Regan HD is part of a Canadian trucking business, so we know what downtime costs. Ask about fleet pricing and repeat orders on rebuilt heavy-duty brake shoes.",
+    "Regan HD is part of a Canadian trucking business, so we know what downtime costs. Ask about fleet pricing and repeat orders on remanufactured heavy-duty brake shoes.",
   path: "/trucking",
 });
 
@@ -27,7 +27,7 @@ const points = [
 export default function Trucking() {
   return (
     <>
-      <JsonLd data={[breadcrumb("Trucking", "/trucking")]} />
+      <JsonLd data={[webPage({ name: "Trucking and fleet brake parts", path: "/trucking", description: "Regan HD is part of a trucking business, so we know what downtime costs." }), breadcrumb("Trucking", "/trucking")]} />
       <PageHero
         eyebrow="Trucking"
         title="Freight, handled by the same team."

@@ -30,7 +30,7 @@ export function PageHero({
       <div className="absolute inset-0 -z-10 bg-ink-950/50 md:hidden" aria-hidden />
       <div className="mx-auto w-full max-w-[1280px] px-5 pb-16 pt-40 md:px-8 md:pb-20">
         <Eyebrow dark>{eyebrow}</Eyebrow>
-        <h1 className="mt-5 max-w-[18ch] text-[2.375rem] font-bold leading-[1.08] tracking-[-0.02em] md:text-[3.5rem]">{title}</h1>
+        <h1 className="mt-5 max-w-[18ch] text-[2rem] font-bold leading-[1.08] tracking-[-0.02em] sm:text-[2.375rem] md:text-[3.5rem]">{title}</h1>
         <SpeedRule className="draw mt-6 text-blue-400" />
         {lead && <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-steel-300 md:text-xl">{lead}</p>}
         {children}

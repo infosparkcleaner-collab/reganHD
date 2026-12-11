@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { skus } from "@/content/site";
+import { linings, site, skus } from "@/content/site";
 
 const field =
   "mt-2 h-12 w-full rounded-[2px] border border-steel-200 bg-white px-3.5 text-[16px] text-text transition-[border-color,box-shadow] focus:border-blue-600 focus:outline-none focus:shadow-[0_0_0_3px_rgba(23,64,154,0.15)]";
@@ -13,6 +13,7 @@ type Status = { state: "idle" } | { state: "sending" } | { state: "sent"; delive
 export function QuoteForm() {
   const params = useSearchParams();
   const sku = params.get("sku") ?? "";
+  const lining = params.get("lining") ?? "";
   const type = params.get("type") ?? "new";
   const [status, setStatus] = useState<Status>({ state: "idle" });
   const errs = status.state === "error" ? status.fields : [];
@@ -28,6 +29,7 @@ export function QuoteForm() {
       phone: f.get("phone"),
       type: f.get("type"),
       sku: f.get("sku"),
+      lining: f.get("lining"),
       qty: qty ? Number(qty) : undefined,
       cores: f.get("cores"),
       details: f.get("details"),
@@ -50,7 +52,8 @@ export function QuoteForm() {
         {status.delivered ? (
           <p>Quote request sent. We&apos;ll reply by email.</p>
         ) : (
-          <p>Thanks. This demo form is not connected to email yet, so your request was not sent. Please call or email us directly.</p>
+          <p>Thanks. This demo form is not connected to email yet, so your request was not sent. Please email us at{" "}
+            <a href={`mailto:${site.contact.email}`} className="font-semibold text-blue-600 ulink">{site.contact.email}</a>.</p>
         )}
       </div>
     );
@@ -90,18 +93,30 @@ export function QuoteForm() {
       <label className="text-[14px] font-medium text-text">
         I need
         <select key={type} name="type" className={field} defaultValue={type}>
-          <option value="new">New Marathon parts</option>
-          <option value="refurbish">Brake shoe refurbishing</option>
+          <option value="new">New brake shoe kits</option>
+          <option value="refurbish">Remanufactured shoes (I have cores)</option>
+          <option value="hardware">Hardware kits</option>
           <option value="other">Something else</option>
         </select>
       </label>
       <label className="text-[14px] font-medium text-text">
-        Part number
+        FMSI number
         <select key={sku} name="sku" className={field} defaultValue={sku}>
           <option value="">Not sure yet</option>
           {skus.map((s) => (
             <option key={s} value={s}>
               {s}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="text-[14px] font-medium text-text sm:col-span-2">
+        Lining
+        <select key={lining} name="lining" className={field} defaultValue={lining}>
+          <option value="">Not sure yet</option>
+          {linings.map((l) => (
+            <option key={l.slug} value={l.slug}>
+              {l.name} ({l.rating})
             </option>
           ))}
         </select>
@@ -120,7 +135,7 @@ export function QuoteForm() {
       </label>
       <label className="text-[14px] font-medium text-text sm:col-span-2">
         Details
-        <textarea name="details" rows={4} className={`${field} h-auto py-3 font-mono text-[15px]`} placeholder="Part numbers, quantities, cores on hand..." />
+        <textarea name="details" rows={4} className={`${field} h-auto py-3 font-mono text-[15px]`} placeholder="FMSI numbers, linings, quantities, cores on hand..." />
       </label>
       <button
         type="submit"
