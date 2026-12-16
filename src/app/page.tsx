@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { aboutPassage, atAGlance, img, linings, offers, processSteps, shoeStages, site, skus } from "@/content/site";
+import { aboutPassage, allSkus, atAGlance, img, linings, offers, processSteps, shoeStages, site } from "@/content/site";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { KitBoxes } from "@/components/sections/KitBoxes";
 import { Button } from "@/components/brand/Button";
 import { Eyebrow } from "@/components/brand/Eyebrow";
 import { SpeedRule } from "@/components/brand/SpeedRule";
@@ -75,6 +76,11 @@ export default function Home() {
           <ul className="mt-14 grid gap-8 md:grid-cols-2">
             {offers.map((o, i) => (
               <li key={o.key} data-reveal style={{ ["--d" as string]: `${i * 70}ms` }} className="flex flex-col overflow-hidden rounded-[4px] border border-steel-200 bg-white shadow-[var(--shadow-1)]">
+                {o.key === "new" ? (
+                  <div className="flex aspect-[16/10] items-center border-b border-steel-200 bg-paper px-4 sm:px-6">
+                    <KitBoxes className="w-full" sizes="(min-width: 768px) 280px, 45vw" />
+                  </div>
+                ) : (
                 <div className="zoom relative aspect-[16/10] overflow-hidden border-b border-steel-200 bg-white">
                   <Image
                     src={o.image}
@@ -90,6 +96,7 @@ export default function Home() {
                     </>
                   )}
                 </div>
+                )}
                 <div className="flex flex-1 flex-col p-8">
                   <h3 className="text-[1.5rem] font-bold tracking-[-0.015em]">{o.t}</h3>
                   <p className="mt-3 flex-1 text-[16px] text-steel-500">{o.d}</p>
@@ -157,10 +164,10 @@ export default function Home() {
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end" data-reveal>
             <div className="lg:col-span-6">
               <Eyebrow>Linings</Eyebrow>
-              <h2 className={`${H2} mt-4`}>Six linings. Six FMSI numbers.</h2>
+              <h2 className={`${H2} mt-4`}>Six linings. Eleven FMSI numbers.</h2>
             </div>
             <p className="max-w-[46ch] text-lg text-steel-500 lg:col-span-5 lg:col-start-8">
-              Regan Economy and Severe Duty, plus four Marathon lines. Every lining comes in every FMSI number we carry.
+              Regan Economy and Severe Duty, plus four Marathon lines. Every lining comes in our six core FMSI numbers; ask about lining options for the rest.
             </p>
           </div>
           <ul className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
@@ -181,9 +188,9 @@ export default function Home() {
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4" data-reveal>
             <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-steel-500">FMSI</p>
             <ul className="flex flex-wrap gap-2">
-              {skus.map((s) => (
+              {allSkus.map((s) => (
                 <li key={s}>
-                  <Link href={`/contact?sku=${s}`} className="inline-block rounded-[2px] border border-steel-200 bg-white px-3 py-1.5 font-mono text-[14px] tracking-[0.04em] text-text transition-colors hover:border-text">
+                  <Link href={`/contact?sku=${encodeURIComponent(s)}`} className="inline-block rounded-[2px] border border-steel-200 bg-white px-3 py-1.5 font-mono text-[14px] tracking-[0.04em] text-text transition-colors hover:border-text">
                     {s}
                   </Link>
                 </li>

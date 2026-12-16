@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { addressLines, locations, nav, site, skus } from "@/content/site";
+import { addressLines, allSkus, locations, nav, site } from "@/content/site";
 import { SpeedRule } from "@/components/brand/SpeedRule";
 import { Button } from "@/components/brand/Button";
 
@@ -51,9 +51,9 @@ export function Footer() {
           <div>
             <ColHead>FMSI numbers</ColHead>
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-1 font-mono text-[14px] tracking-[0.04em]">
-              {skus.map((s) => (
+              {allSkus.map((s) => (
                 <li key={s}>
-                  <Link href={`/contact?sku=${s}`} className="inline-block py-1 ulink hover:text-white">{s}</Link>
+                  <Link href={`/contact?sku=${encodeURIComponent(s)}`} className="inline-block py-1 ulink hover:text-white">{s}</Link>
                 </li>
               ))}
             </ul>

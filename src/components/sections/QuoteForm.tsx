@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { linings, site, skus } from "@/content/site";
+import { allSkus, linings, site } from "@/content/site";
 
 const field =
   "mt-2 h-12 w-full rounded-[2px] border border-steel-200 bg-white px-3.5 text-[16px] text-text transition-[border-color,box-shadow] focus:border-blue-600 focus:outline-none focus:shadow-[0_0_0_3px_rgba(23,64,154,0.15)]";
@@ -103,7 +103,7 @@ export function QuoteForm() {
         FMSI number
         <select key={sku} name="sku" className={field} defaultValue={sku}>
           <option value="">Not sure yet</option>
-          {skus.map((s) => (
+          {allSkus.map((s) => (
             <option key={s} value={s}>
               {s}
             </option>

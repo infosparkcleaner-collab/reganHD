@@ -38,36 +38,57 @@ export async function POST(req: Request) {
   // Bots get a friendly answer and nothing is sent.
   if (q.website) return NextResponse.json({ ok: true, delivered: false });
 
-  const key = process.env.RESEND_API_KEY;
-  const to = process.env.QUOTE_TO_EMAIL;
-  const from = process.env.QUOTE_FROM_EMAIL;
-  if (!key || !to || !from) {
-    console.warn("[quote] Email is not configured (see .env.example). Request was NOT delivered.");
+  // Leads go to the shared Google Apps Script (the Spark enquiry script): it writes a row to the
+  // "Regan HD" tab and emails info@reganhd.com. See docs/leads.md.
+  const url = process.env.LEADS_WEBHOOK_URL;
+  const token = process.env.LEADS_TOKEN;
+  if (!url || !token) {
+    console.warn("[quote] LEADS_WEBHOOK_URL / LEADS_TOKEN not set (see .env.example). Request was NOT delivered.");
     return NextResponse.json({ ok: true, delivered: false });
   }
 
-  const text = [
-    `Name: ${q.name}`,
-    `Company: ${q.company || "-"}`,
-    `Email: ${q.email}`,
-    `Phone: ${q.phone || "-"}`,
-    `Needs: ${TYPE[q.type]}`,
-    `FMSI number: ${q.sku || "-"}`,
-    `Lining: ${linings.find((l) => l.slug === q.lining)?.name ?? (q.lining || "-")}`,
-    `Quantity: ${q.qty ?? "-"}`,
-    `Cores: ${CORES[q.cores]}`,
-    "",
-    q.details || "(no details)",
-  ].join("\n");
+  // The page the visitor sent it from, without query noise beyond the path.
+  let source = "";
+  try {
+    const ref = req.headers.get("referer");
+    if (ref) source = new URL(ref).pathname;
+  } catch {}
 
-  const res = await fetch("https://api.resend.com/emails", {
+  const lead = {
+    site: "regan-hd",
+    token,
+    name: q.name,
+    company: q.company,
+    email: q.email,
+    phone: q.phone,
+    needs: TYPE[q.type],
+    fmsi: q.sku,
+    lining: linings.find((l) => l.slug === q.lining)?.name ?? q.lining,
+    quantity: q.qty ? String(q.qty) : "",
+    cores: CORES[q.cores],
+    details: q.details,
+    source,
+  };
+
+  // Apps Script answers a POST with a redirect to the result; fetch follows it.
+  // text/plain matches what the script expects (it parses the body as JSON either way).
+  const res = await fetch(url, {
     method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to, reply_to: q.email, subject: `Quote request: ${q.name}${q.sku ? ` (${q.sku})` : ""}`, text }),
-  }).catch(() => null);
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(lead),
+    redirect: "follow",
+    signal: AbortSignal.timeout(20_000),
+  }).catch((err: unknown) => {
+    console.error("[quote] lead webhook unreachable", err);
+    return null;
+  });
+  const data = (await res?.json().catch(() => null)) as { ok?: boolean; error?: string; mail?: { sent?: boolean; error?: string } } | null;
 
-  if (!res || !res.ok) {
+  // The sheet row is the record of truth; a failed alert email is logged but the lead is kept.
+  if (!data?.ok) {
+    console.error("[quote] lead not recorded", res?.status, data?.error);
     return NextResponse.json({ ok: false, error: "We could not send your request. Please email us instead." }, { status: 502 });
   }
+  if (data.mail && !data.mail.sent) console.error("[quote] lead saved but alert email failed:", data.mail.error);
   return NextResponse.json({ ok: true, delivered: true });
 }

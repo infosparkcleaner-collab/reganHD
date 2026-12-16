@@ -38,8 +38,12 @@ export const nav = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
-// FMSI numbers. Every lining line in the catalogue is offered in all six.
+// FMSI numbers. Every lining line in the catalogue is offered in all six core numbers.
 export const skus = ["4707", "4709", "4711", "4719", "4720", "4515"] as const;
+// Added by the client (Dec 2026). Which linings each comes in is not confirmed yet: "lining options on request".
+// TODO: client to confirm lining availability per number.
+export const moreSkus = ["4715Q", "4725", "4692 Q2", "1443E", "4719E2"] as const;
+export const allSkus = [...skus, ...moreSkus] as const;
 
 // Generated photography (ChatGPT image set, graded to match). TODO: swap for real Regan HD shoot when available.
 export const img = {
@@ -53,9 +57,16 @@ export const img = {
   fleet: "/images/site/fleet-yard.jpg",
   worker: "/images/photos/worker-brake-shoe.jpeg",
   box: "/images/photos/stop-box-kit.jpeg",
+  reganBox: "/images/photos/regan-hd-box.jpg",
   // Cropped from the client catalogue (low resolution, about 640px wide).
   beforeAfter: "/images/catalogue/before-after.jpg",
 } as const;
+
+// New brake shoe kit boxes, shown side by side (home "New brake shoe kits" card and the products hero).
+export const kitBoxes = [
+  { src: img.reganBox, label: "Regan HD kit", alt: "Regan HD heavy-duty brake shoe kit box, Complete Brake Solutions, assembled in Canada" },
+  { src: img.box, label: "Marathon Stop Box Kit", alt: "Marathon Stop Box Kit heavy-duty brake shoe kit box" },
+] as const;
 
 // The two things Regan HD sells (catalogue cover).
 export const offers = [
@@ -75,7 +86,7 @@ export const offers = [
     cta: "See products",
     href: "/products",
     image: img.box,
-    alt: "Marathon Stop Box Kit brake shoe kit box",
+    alt: "Regan HD and Marathon Stop Box Kit brake shoe kit boxes",
   },
 ] as const;
 
@@ -252,6 +263,7 @@ export const audiences = [
 ] as const;
 
 const fmsiList = `${skus.slice(0, -1).join(", ")} and ${skus[skus.length - 1]}`;
+const moreFmsiList = `${moreSkus.slice(0, -1).join(", ")} and ${moreSkus[moreSkus.length - 1]}`;
 
 // Answers written from the client catalogue (used on the home page and in FAQPage structured data).
 export const faqs = [
@@ -273,7 +285,7 @@ export const faqs = [
   },
   {
     q: "Which FMSI numbers do you supply?",
-    a: `FMSI ${fmsiList}, in every lining line. Tell us the FMSI number and quantity and we will quote price and availability.`,
+    a: `FMSI ${fmsiList} come in every lining line. FMSI ${moreFmsiList} are also available, with lining options on request. Tell us the FMSI number and quantity and we will quote price and availability.`,
   },
   {
     q: "Where are you located?",
@@ -290,7 +302,7 @@ export const atAGlance = [
   { k: "Company", v: `${site.legalName} (${site.name})` },
   { k: "What we do", v: "Remanufacture heavy-duty truck brake shoes and supply new brake shoe kits, brake linings and hardware kits" },
   { k: "Linings", v: linings.map((l) => l.name).join(", ") },
-  { k: "FMSI numbers", v: skus.join(", ") },
+  { k: "FMSI numbers", v: `${skus.join(", ")} (all linings); ${moreSkus.join(", ")} (lining options on request)` },
   { k: "Axle ratings", v: "23,000 lb (all lines except KVT); 25,000 lb (Marathon KVT)" },
   { k: "Process", v: "Eight steps: inspect, wash, de-rivet, sandblast, paint, reline and rivet, quality check, pack" },
   { k: "Origin", v: "Assembled in Canada, built for North America" },
@@ -306,7 +318,7 @@ const stripeList = linings.map((l) => `${l.name}: ${l.stripe.toLowerCase()}`).jo
 export const productFaqs: QA[] = [
   {
     q: "What is an FMSI number?",
-    a: `An FMSI number is a standard number from the Friction Materials Standards Institute that identifies a brake shoe or lining by its shape and size, so the same part can be matched across brands. Regan HD supplies FMSI ${fmsiList}.`,
+    a: `An FMSI number is a standard number from the Friction Materials Standards Institute that identifies a brake shoe or lining by its shape and size, so the same part can be matched across brands. Regan HD supplies FMSI ${fmsiList}, plus ${moreFmsiList}.`,
   },
   {
     q: "What does 23K or 25K mean on a brake lining?",
@@ -362,6 +374,6 @@ export const severeDutyFaqs: QA[] = [
 ];
 
 // Self-contained passages (about 150 words) sized for answer engines to quote whole.
-export const aboutPassage = `${site.legalName} is a heavy-duty truck brake supplier at ${addressLines.join(", ")}, with locations in Toronto, Winnipeg and Edison, New Jersey. The company remanufactures used brake shoes (cores) in an eight-step process: each core is inspected, washed, de-riveted, sandblasted and painted, then relined and riveted, checked for dimensions, rivet integrity and lining fit against OEM standards, and packed. Regan HD also supplies new brake shoe kits and hardware kits. Buyers choose from two Regan linings, Economy and the premium non-asbestos Severe Duty, or four Marathon Brake Systems linings: GL23, Fleet Star (FS23), Heat Star and KVT. All six come in FMSI ${fmsiList}, and all are rated for 23,000 lb axles except KVT, which is rated for 25,000 lb. Products are assembled in Canada for fleets, repair shops and parts distributors across North America.`;
+export const aboutPassage = `${site.legalName} is a heavy-duty truck brake supplier at ${addressLines.join(", ")}, with locations in Toronto, Winnipeg and Edison, New Jersey. The company remanufactures used brake shoes (cores) in an eight-step process: each core is inspected, washed, de-riveted, sandblasted and painted, then relined and riveted, checked for dimensions, rivet integrity and lining fit against OEM standards, and packed. Regan HD also supplies new brake shoe kits and hardware kits. Buyers choose from two Regan linings, Economy and the premium non-asbestos Severe Duty, or four Marathon Brake Systems linings: GL23, Fleet Star (FS23), Heat Star and KVT. All six come in FMSI ${fmsiList}, and FMSI ${moreFmsiList} are also available. All are rated for 23,000 lb axles except KVT, which is rated for 25,000 lb. Products are assembled in Canada for fleets, repair shops and parts distributors across North America.`;
 
-export const choosePassage = `Start with the FMSI number of the brake shoe, then match the lining to the work the truck does. Regan HD supplies six FMSI numbers (${fmsiList}), and every lining line comes in all six. For everyday highway and regional work on tractors, box trucks and van or flatbed trailers, Regan Economy and Marathon GL23 are the usual choices. For general freight, line haul and heavy loads, Marathon Fleet Star (FS23) adds consistent braking with good fade and recovery. For hot, stop-start work such as dump trucks, refuse trucks, tri-axle trailers and buses, choose Regan Severe Duty or Marathon Heat Star. For 25,000 lb axles, such as refuse trucks and car haulers, choose Marathon KVT, the only 25K line. Each lining is colour-coded on its edge, so the line can be identified on the shoe.`;
+export const choosePassage = `Start with the FMSI number of the brake shoe, then match the lining to the work the truck does. Regan HD's six core FMSI numbers (${fmsiList}) come in every lining line, and ${moreFmsiList} are available with lining options on request. For everyday highway and regional work on tractors, box trucks and van or flatbed trailers, Regan Economy and Marathon GL23 are the usual choices. For general freight, line haul and heavy loads, Marathon Fleet Star (FS23) adds consistent braking with good fade and recovery. For hot, stop-start work such as dump trucks, refuse trucks, tri-axle trailers and buses, choose Regan Severe Duty or Marathon Heat Star. For 25,000 lb axles, such as refuse trucks and car haulers, choose Marathon KVT, the only 25K line. Each lining is colour-coded on its edge, so the line can be identified on the shoe.`;

@@ -1,4 +1,4 @@
-import { addressLines, atAGlance, benefits, faqs, fmvss121, linings, locations, nav, processSteps, productFaqs, serviceFaqs, severeDuty, severeDutyFaqs, site, skus } from "@/content/site";
+import { addressLines, atAGlance, benefits, faqs, fmvss121, linings, locations, nav, processSteps, productFaqs, serviceFaqs, severeDuty, severeDutyFaqs, site, skus, moreSkus } from "@/content/site";
 import { abs } from "@/lib/seo";
 
 // llms.txt: a plain-Markdown summary for AI answer engines (https://llmstxt.org).
@@ -29,7 +29,7 @@ Benefits: ${benefits.map((b) => b.t.toLowerCase()).join(", ")}.
 
 ## Linings
 
-All linings are available in FMSI ${skus.join(", ")}.
+All linings are available in FMSI ${skus.join(", ")}. Also available, lining options on request: FMSI ${moreSkus.join(", ")}.
 
 ${linings.map((l) => `- ${l.name} (${l.rating}, ${l.stripe.toLowerCase()} edge): ${l.summary} Applications: ${l.uses.join(", ")}. ${abs(l.slug === "regan-severe-duty" ? "/products/regan-severe-duty" : `/products#${l.slug}`)}`).join("\n")}
 

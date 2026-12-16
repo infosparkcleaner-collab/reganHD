@@ -35,7 +35,7 @@ export function breadcrumb(name: string, path: string) {
 }
 
 /** Date the site content was last reviewed against the client catalogue (freshness signal). */
-export const contentUpdated = "2026-12-11";
+export const contentUpdated = "2026-12-16";
 
 /** WebPage node for a page: ties it to the site and organization, with a modified date for freshness. */
 export function webPage({ name, path, description, type = "WebPage", image }: { name: string; path: string; description: string; type?: string; image?: string }) {

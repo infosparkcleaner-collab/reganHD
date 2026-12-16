@@ -3,8 +3,9 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { abs, breadcrumb, pageMetadata, webPage } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
-import { choosePassage, fmvss121, img, linings, productFaqs, site, skus, type Lining } from "@/content/site";
+import { allSkus, choosePassage, fmvss121, img, linings, productFaqs, site, skus, type Lining } from "@/content/site";
 import { Faq } from "@/components/sections/Faq";
+import { KitBoxes } from "@/components/sections/KitBoxes";
 import { Eyebrow } from "@/components/brand/Eyebrow";
 import { Button } from "@/components/brand/Button";
 import { SpeedRule } from "@/components/brand/SpeedRule";
@@ -74,7 +75,7 @@ export default function Products() {
     <>
       <JsonLd
         data={[
-          webPage({ name: title, path: "/products", description, type: "CollectionPage", image: img.box }),
+          webPage({ name: title, path: "/products", description, type: "CollectionPage", image: img.reganBox }),
           {
             "@type": "ItemList",
             name: "Heavy-duty brake linings",
@@ -108,7 +109,7 @@ export default function Products() {
             <h1 className="mt-5 text-[2rem] font-bold leading-[1.08] tracking-[-0.02em] sm:text-[2.375rem] md:text-[3.5rem]">Brake shoes, linings and hardware kits.</h1>
             <SpeedRule className="draw mt-6 text-blue-600" />
             <p className="mt-6 max-w-[46ch] text-lg text-steel-500">
-              New brake shoe kits and remanufactured shoes, with Regan or Marathon lining, in six FMSI numbers. Pick a lining to start a quote.
+              New brake shoe kits and remanufactured shoes, with Regan or Marathon lining, in eleven FMSI numbers. Pick a lining to start a quote.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href="#regan" variant="secondary">Regan linings</Button>
@@ -116,9 +117,7 @@ export default function Products() {
             </div>
           </div>
           <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-[4px] shadow-[var(--shadow-2)]">
-              <Image src={img.box} alt="Marathon Stop Box Kit brake shoe kit, assembled in Canada" width={1526} height={1031} loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 680px, 100vw" className="h-auto w-full" />
-            </div>
+            <KitBoxes priority sizes="(min-width: 1024px) 340px, 50vw" />
           </div>
         </div>
       </section>
@@ -243,21 +242,24 @@ export default function Products() {
                 </tr>
               </thead>
               <tbody>
-                {skus.map((sku) => (
+                {allSkus.map((sku) => {
+                  const core = (skus as readonly string[]).includes(sku);
+                  return (
                   <tr key={sku} className="group relative border-t border-steel-200 transition-colors hover:bg-steel-100">
                     <td className="relative h-16 px-6 font-mono text-[15px] font-medium tracking-[0.04em]">
                       <span className="absolute inset-y-0 left-0 w-[2px] bg-red-600 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
                       {sku}
                     </td>
-                    <td className="hidden px-6 text-steel-500 md:table-cell">Economy · Severe Duty</td>
-                    <td className="hidden px-6 text-steel-500 lg:table-cell">GL23 · Fleet Star · Heat Star · KVT</td>
+                    <td className="hidden px-6 text-steel-500 md:table-cell">{core ? "Economy · Severe Duty" : "On request"}</td>
+                    <td className="hidden px-6 text-steel-500 lg:table-cell">{core ? "GL23 · Fleet Star · Heat Star · KVT" : "On request"}</td>
                     <td className="px-6 text-right">
-                      <Link href={`/contact?sku=${sku}`} className="inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-blue-600">
+                      <Link href={`/contact?sku=${encodeURIComponent(sku)}`} className="inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-blue-600">
                         <span className="ulink">Request quote</span> <span className="arrow" aria-hidden>→</span>
                       </Link>
                     </td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           </div>
