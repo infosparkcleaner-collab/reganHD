@@ -1,7 +1,7 @@
 import { Button } from "@/components/brand/Button";
 import { Eyebrow } from "@/components/brand/Eyebrow";
 
-export function CtaBand({ title, text, href = "/contact", label = "Request a quote" }: { title: string; text: string; href?: string; label?: string }) {
+export function CtaBand({ title, text, href = "/contact", label = "Become a Dealer" }: { title: string; text: string; href?: string; label?: string }) {
   return (
     <section className="border-t border-steel-200 bg-white">
       <div className="mx-auto grid max-w-[1280px] items-end gap-8 px-5 py-20 md:grid-cols-[1fr_auto] md:px-8 md:py-24">

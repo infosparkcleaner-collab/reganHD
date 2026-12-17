@@ -13,7 +13,7 @@ import { pageMetadata, webPage } from "@/lib/seo";
 
 const title = "Remanufactured Heavy-Duty Brake Shoes & Kits | Regan HD";
 const description =
-  "Regan HD remanufactures heavy-duty truck brake shoes and supplies new kits with Regan and Marathon linings. FMSI 4707, 4709, 4711. Assembled in Canada.";
+  "Regan HD remanufactures heavy-duty truck brake shoes and supplies new kits with top brand linings. FMSI 4707, 4709, 4711. Assembled in Canada.";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/", absoluteTitle: true });
 
@@ -46,10 +46,10 @@ export default function Home() {
             </h1>
             <SpeedRule className="draw mt-7 text-blue-400" />
             <p className="mt-7 max-w-[54ch] text-lg leading-relaxed text-steel-300 md:text-xl">
-              Regan HD remanufactures heavy-duty truck brake shoes and supplies new brake shoe kits with Regan and Marathon linings, for fleets, shops and distributors across Canada and the US.
+              Regan HD remanufactures heavy-duty truck brake shoes and supplies new brake shoe kits with top brand linings, for fleets, shops and distributors across Canada and the US.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Button href="/contact">Request a quote</Button>
+              <Button href="/contact">Become a Dealer</Button>
               <Button href="/products" variant="ghost">Compare linings</Button>
             </div>
           </div>
@@ -226,7 +226,7 @@ export default function Home() {
       <Faq className="bg-paper" />
 
       {/* Trucking teaser */}
-      <section className="grain relative flex min-h-[60vh] items-center overflow-hidden bg-ink-950 text-white">
+      {/* <section className="grain relative flex min-h-[60vh] items-center overflow-hidden bg-ink-950 text-white">
         <Image src={img.truck} alt="A semi truck on a highway at dawn" fill sizes="100vw" className="-z-20 object-cover object-[70%_50%]" />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(7,13,26,.85)_0%,rgba(7,13,26,.5)_35%,rgba(7,13,26,0)_55%)]" aria-hidden />
         <div className={`${W} py-24`}>
@@ -237,7 +237,7 @@ export default function Home() {
             <Button href="/trucking" variant="linkDark" className="mt-7">About our trucking</Button>
           </div>
         </div>
-      </section>
+      </section> */}
     </>
   );
 }

@@ -73,9 +73,9 @@ It never goes on cards, buttons or images.
 
 ## 5. Header and footer
 
-**Utility bar** (36px, `ink-950`, 13px Inter, `steel-300`): on the left, "Assembled in Canada · Shipping coast to coast" with a small maple leaf. On the right, phone, email and "Request a quote →". It hides on scroll.
+**Utility bar** (36px, `ink-950`, 13px Inter, `steel-300`): on the left, "Assembled in Canada · Shipping coast to coast" with a small maple leaf. On the right, phone, email and "Become a Dealer →". It hides on scroll.
 
-**Main nav** (76px): logo on the left, at 36px height on a white chip (the logo is a JPEG on white, so give it a 6px-padded white plate with 2px radius; replace with SVG when available). Centre links: Brake Shoe Rebuilding, Products, Trucking, Contact (15px Inter 500). On the right, a primary red button: "Request a quote".
+**Main nav** (76px): logo on the left, at 36px height on a white chip (the logo is a JPEG on white, so give it a 6px-padded white plate with 2px radius; replace with SVG when available). Centre links: Brake Shoe Rebuilding, Products, Trucking, Contact (15px Inter 500). On the right, a primary red button: "Become a Dealer".
 - **Over the hero:** transparent background, white links, 1px `rgba(255,255,255,.12)` bottom rule.
 - **After 24px of scroll:** `rgba(255,255,255,.88)` with `backdrop-filter: blur(14px) saturate(160%)`, `text` links, `sh-1`, height 64px. Transition over 240ms.
 - Inner pages without a dark hero start in the solid state.
@@ -120,7 +120,7 @@ Overlay standard: `ink-950` gradients, never pure black.
 4. **Contact CTA.**
 
 ### Contact (/contact)
-1. **Header block** (`ink-900`, 48vh, no image): H1 "Request a quote." Short promise: "Send part numbers and quantities. We reply by email."
+1. **Header block** (`ink-900`, 48vh, no image): H1 "Become a Dealer." Short promise: "Send part numbers and quantities. We reply by email."
 2. **Body** (paper): the form card (7 cols) overlaps the dark block by -120px. On the right (5 cols) sits a contact details card with phone, email, address and hours, marked "to be confirmed" until the client supplies real details. Below it, a 4:3 crop of `warehouse` with 4px radius.
 
 ## 7. Motion

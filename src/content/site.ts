@@ -34,7 +34,7 @@ export const locations = [
 export const nav = [
   { label: "Remanufacturing", href: "/services" },
   { label: "Products", href: "/products" },
-  { label: "Trucking", href: "/trucking" },
+  // { label: "Trucking", href: "/trucking" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
@@ -47,15 +47,15 @@ export const allSkus = [...skus, ...moreSkus] as const;
 
 // Generated photography (ChatGPT image set, graded to match). TODO: swap for real Regan HD shoot when available.
 export const img = {
-  heroShop: "/images/site/hero-shop.jpg",
+  heroShop: "/images/photos/liningsonBen.png",
   sandblast: "/images/site/sandblast.jpg",
-  rivet: "/images/site/rivet.jpg",
+  rivet: "/images/photos/riveting.png",
   cores: "/images/site/cores.jpg",
-  finished: "/images/site/finished.jpg",
+  finished: "/images/photos/shoeonTable.png",
   warehouse: "/images/site/warehouse.jpg",
   truck: "/images/site/truck-highway.jpg",
   fleet: "/images/site/fleet-yard.jpg",
-  worker: "/images/photos/worker-brake-shoe.jpeg",
+  worker: "/images/photos/worker-brake-shoe.png",
   box: "/images/photos/stop-box-kit.jpeg",
   reganBox: "/images/photos/regan-hd-box.jpg",
   // Cropped from the client catalogue (low resolution, about 640px wide).
@@ -269,7 +269,7 @@ const moreFmsiList = `${moreSkus.slice(0, -1).join(", ")} and ${moreSkus[moreSku
 export const faqs = [
   {
     q: "What does Regan HD do?",
-    a: "Regan HD supplies brakes for heavy-duty trucks. It remanufactures used brake shoes in an eight-step process and sells new brake shoe kits with Regan and Marathon linings and hardware kits. Products are assembled in Canada for fleets, repair shops and distributors across North America.",
+    a: "Regan HD supplies brakes for heavy-duty trucks. It remanufactures used brake shoes in an eight-step process and sells new brake shoe kits with top brand linings and hardware kits. Products are assembled in Canada for fleets, repair shops and distributors across North America.",
   },
   {
     q: "What is a remanufactured brake shoe?",

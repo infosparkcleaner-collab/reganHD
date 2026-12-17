@@ -23,7 +23,7 @@ export function Footer() {
             Need shoes by FMSI number? Send us the list.
           </h2>
           <div className="flex flex-wrap gap-3">
-            <Button href="/contact">Request a quote</Button>
+            <Button href="/contact">Become a Dealer</Button>
             <Button href="/products" variant="ghost">View linings</Button>
           </div>
         </div>

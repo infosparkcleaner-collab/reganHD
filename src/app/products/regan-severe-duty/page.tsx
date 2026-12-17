@@ -143,7 +143,7 @@ export default function SevereDuty() {
 
       <Faq items={severeDutyFaqs} title="Regan Severe Duty questions." intro="Specs and fitment for the Regan Severe Duty lining, from the Regan HD data sheet." className="bg-paper" />
 
-      <CtaBand title="Need Severe Duty shoes?" text="Tell us the FMSI numbers and quantities, and whether you have cores to send. We'll reply with price and availability." href={`/contact?lining=${l.slug}`} label="Request a quote" />
+      <CtaBand title="Need Severe Duty shoes?" text="Tell us the FMSI numbers and quantities, and whether you have cores to send. We'll reply with price and availability." href={`/contact?lining=${l.slug}`} label="Become a Dealer" />
     </>
   );
 }

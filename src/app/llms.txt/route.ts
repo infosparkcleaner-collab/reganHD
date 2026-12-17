@@ -50,7 +50,7 @@ ${[...faqs, ...productFaqs, ...serviceFaqs, ...severeDutyFaqs].map((f) => `### $
 - ${site.legalName}, ${addressLines.join(", ")}
 - Email: ${site.contact.email}
 - Locations: ${locations.map((l) => `${l.city}, ${l.region}`).join("; ")}
-- Request a quote by FMSI number, lining and quantity: ${abs("/contact")}
+- Become a Dealer by FMSI number, lining and quantity: ${abs("/contact")}
 `;
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

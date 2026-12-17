@@ -14,7 +14,7 @@ const mono = JetBrains_Mono({ variable: "--font-jbmono", subsets: ["latin"], wei
 
 const title = "Remanufactured Heavy-Duty Brake Shoes & Kits | Regan HD";
 const description =
-  "Regan HD remanufactures heavy-duty truck brake shoes and supplies new kits with Regan and Marathon linings. FMSI 4707, 4709, 4711. Assembled in Canada.";
+  "Regan HD remanufactures heavy-duty truck brake shoes and supplies new kits with top brand linings. FMSI 4707, 4709, 4711. Assembled in Canada.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

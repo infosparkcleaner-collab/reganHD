@@ -9,9 +9,9 @@ import { SpeedRule } from "@/components/brand/SpeedRule";
 import { addressLines, img, locations, site } from "@/content/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Request a Quote for Heavy-Duty Brake Shoes",
+  title: "Become a Dealer for Heavy-Duty Brake Shoes",
   description:
-    "Request a quote by FMSI number, lining and quantity for remanufactured or new heavy-duty brake shoes. Regan HD Inc., Mississauga, ON. info@reganhd.com",
+    "Become a Dealer by FMSI number, lining and quantity for remanufactured or new heavy-duty brake shoes. Regan HD Inc., Mississauga, ON. info@reganhd.com",
   path: "/contact",
 });
 
@@ -23,14 +23,14 @@ export default function Contact() {
     <>
       <JsonLd
         data={[
-          { ...webPage({ name: "Request a quote", path: "/contact", description: "Request a quote by FMSI number, lining and quantity.", type: "ContactPage" }), mainEntity: { "@id": `${siteUrl}/#organization` }, url: abs("/contact") },
+          { ...webPage({ name: "Become a Dealer", path: "/contact", description: "Become a Dealer by FMSI number, lining and quantity.", type: "ContactPage" }), mainEntity: { "@id": `${siteUrl}/#organization` }, url: abs("/contact") },
           breadcrumb("Contact", "/contact"),
         ]}
       />
       <section className="grain relative bg-ink-900 text-white">
         <div className={`${W} pb-48 pt-44 md:pb-56 md:pt-48`}>
           <Eyebrow dark>Contact</Eyebrow>
-          <h1 className="mt-5 text-[2rem] font-bold leading-[1.08] tracking-[-0.02em] sm:text-[2.375rem] md:text-[3.5rem]">Request a quote.</h1>
+          <h1 className="mt-5 text-[2rem] font-bold leading-[1.08] tracking-[-0.02em] sm:text-[2.375rem] md:text-[3.5rem]">Become a Dealer.</h1>
           <SpeedRule className="draw mt-6 text-blue-400" />
           <p className="mt-6 max-w-[52ch] text-lg text-steel-300 md:text-xl">Send FMSI numbers, lining and quantities. We reply by email with price and availability.</p>
         </div>

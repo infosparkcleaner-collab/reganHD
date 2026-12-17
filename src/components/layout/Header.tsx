@@ -92,7 +92,7 @@ export function Header() {
 
           <div className="flex items-center gap-3">
             <Link href="/contact" className="hidden h-11 items-center gap-2 rounded-[2px] bg-red-600 px-5 text-[15px] font-semibold text-white transition-colors hover:bg-red-700 sm:inline-flex">
-              Request a quote <span className="arrow" aria-hidden>→</span>
+              Become a Dealer <span className="arrow" aria-hidden>→</span>
             </Link>
             <button
               type="button"
@@ -134,7 +134,7 @@ export function Header() {
             {site.contact.phone && site.contact.phoneHref && <a href={site.contact.phoneHref} className="block text-lg text-white">{site.contact.phone}</a>}
             <a href={`mailto:${site.contact.email}`} className="block text-lg text-white">{site.contact.email}</a>
             <Link href="/contact" onClick={() => setOpen(false)} className="mt-6 flex h-12 items-center justify-center rounded-[2px] bg-red-600 font-semibold text-white">
-              Request a quote
+              Become a Dealer
             </Link>
           </div>
         </div>

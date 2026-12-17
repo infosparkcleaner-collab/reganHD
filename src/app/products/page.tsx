@@ -12,7 +12,7 @@ import { SpeedRule } from "@/components/brand/SpeedRule";
 
 const title = "Brake Linings & Shoe Kits: Regan and Marathon";
 const description =
-  "Regan Economy and Severe Duty linings, plus Marathon GL23, Fleet Star, Heat Star and KVT, in FMSI 4707, 4709, 4711, 4719, 4720 and 4515. Request a quote.";
+  "Regan Economy and Severe Duty linings, plus Marathon GL23, Fleet Star, Heat Star and KVT, in FMSI 4707, 4709, 4711, 4719, 4720 and 4515. Become a Dealer.";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/products" });
 
@@ -278,7 +278,7 @@ export default function Products() {
         <div className={`${W} py-20`}>
           <h2 className={`${H2} max-w-[20ch]`} data-reveal>Order by FMSI number and lining. We&apos;ll confirm stock and lead time.</h2>
           <div className="mt-8" data-reveal>
-            <Button href="/contact">Request a quote</Button>
+            <Button href="/contact">Become a Dealer</Button>
           </div>
         </div>
       </section>
