@@ -51,7 +51,7 @@ export const img = {
   sandblast: "/images/site/sandblast.jpg",
   rivet: "/images/photos/riveting.png",
   cores: "/images/site/cores.jpg",
-  finished: "/images/photos/shoeonTable.png",
+  finished: "/images/photos/curved_brake_table.png",
   warehouse: "/images/site/warehouse.jpg",
   truck: "/images/site/truck-highway.jpg",
   fleet: "/images/site/fleet-yard.jpg",

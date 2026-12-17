@@ -12,9 +12,9 @@ const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--font-jbmono", subsets: ["latin"], weight: ["500"] });
 
-const title = "Remanufactured Heavy-Duty Brake Shoes & Kits | Regan HD";
+const title = "Heavy-Duty Brake Shoes & Kits | Regan HD";
 const description =
-  "Regan HD remanufactures heavy-duty truck brake shoes and supplies new kits with top brand linings. FMSI 4707, 4709, 4711. Assembled in Canada.";
+  "Regan HD heavy-duty truck brake shoes and supplies new kits with top brand linings. FMSI 4707, 4709, 4711. Assembled in Canada.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
